@@ -1,0 +1,481 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 7796 >>
+stream
+0.060 0.100 0.190 rg 0.0 646.0 612.0 146.0 re f
+0.150 0.520 0.960 rg 0.0 642.0 612.0 4.0 re f
+BT /F2 9.0 Tf 0.350 0.750 0.980 rg 1 0 0 1 46.0 748.0 Tm (ARCHITECTURE, RESEARCH & PRODUCTION CAPABILITY REPORT) Tj ET
+BT /F2 20.0 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.0 718.0 Tm (VeriTrace SE: From Research Paper to Production Platform) Tj ET
+BT /F1 10.5 Tf 0.820 0.880 0.960 rg 1 0 0 1 46.0 694.0 Tm (Comparative Technical Report: Baseline Paper \(Tang & Runkler, 2026\) vs. Market-Ready Multi-Agent System) Tj ET
+BT /F3 8.8 Tf 0.620 0.740 0.890 rg 1 0 0 1 46.0 666.0 Tm (Base Reference: arXiv:2601.09822v2 [cs.SE]  |  System: VeriTrace SE  |  Generated: 2026-12-29 UTC) Tj ET
+0.950 0.970 1.000 rg 46.0 572.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 46.0 572.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 46.0 617.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 54.0 604.0 Tm (MULTI-PROVIDER AI) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 54.0 589.0 Tm (OpenAI / Gemini / Claude) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 54.0 577.0 Tm (+ Custom / DeepSeek / Ollama) Tj ET
+0.950 0.970 1.000 rg 178.5 572.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 178.5 572.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 178.5 617.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 186.5 604.0 Tm (SE SDLC ENGINE) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 186.5 589.0 Tm (6 Phases / 9 Agents) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 186.5 577.0 Tm (Plan->Design->Build->Verify->Heal->Ship) Tj ET
+0.950 0.970 1.000 rg 311.0 572.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 311.0 572.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 311.0 617.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 319.0 604.0 Tm (RUNTIME GUARANTEE) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 319.0 589.0 Tm (Contract + ASGI Smoke) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 319.0 577.0 Tm (AST Interface Check + TestClient Probe) Tj ET
+0.950 0.970 1.000 rg 443.5 572.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 443.5 572.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 443.5 617.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 451.5 604.0 Tm (PRODUCTION STUDIO) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 451.5 589.0 Tm (Full-Stack IDE) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 451.5 577.0 Tm (Flagship Presets, Live Preview, Snapshots) Tj ET
+0.150 0.450 0.920 rg 46.0 548.0 4.0 16.0 re f
+BT /F2 13.0 Tf 0.080 0.140 0.250 rg 1 0 0 1 58.0 552.0 Tm (1.  Executive Overview & Transformation) Tj ET
+0.70 w 0.840 0.880 0.930 RG 46.0 544.0 m 566.0 544.0 l S
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 528.0 Tm (The foundational paper by Yongjian Tang and Thomas Runkler \(2026\), 'LLM-Based Agentic Systems for Software) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 514.0 Tm (Engineering: Challenges and Opportunities' \(arXiv:2601.09822v2\), is a conceptual survey categorizing LLM) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 500.0 Tm (multi-agent systems across five isolated Software Development Life Cycle \(SDLC\) stages: Requirements) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 486.0 Tm (Engineering, Code Generation, Static Code Checking, Testing, and Debugging. While the paper synthesizes) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 472.0 Tm (academic frameworks, benchmarks, and protocols, it remains non-executable and explicitly leaves major) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 458.0 Tm (real-world engineering challenges unresolved.) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 440.0 Tm (VeriTrace SE transforms that conceptual roadmap into an executable, production-hardened, market-ready) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 426.0 Tm (Multi-Agent Software Engineering Platform. Beyond solving the research paper's open challenges \(cost) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 412.0 Tm (optimization, risk-gated Human-in-the-Loop control, security against prompt infection, failure-mode) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 398.0 Tm (prevention, and cross-stage traceability\), VeriTrace SE delivers an end-to-end product studio comparable) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 384.0 Tm (to modern AI app builders: stack-driven auto-prompting, interactive editable agent flowcharts, live) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 370.0 Tm (on-site full-stack preview, live API endpoint testing, editable code IDE with version snapshots/rollback,) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 356.0 Tm (automated self-healing pytest loops, formatted documentation, and container/CI DevOps scaffolding.) Tj ET
+0.150 0.450 0.920 rg 46.0 328.0 4.0 16.0 re f
+BT /F2 13.0 Tf 0.080 0.140 0.250 rg 1 0 0 1 58.0 332.0 Tm (2.  What Was Covered in the Original Research Paper \(Baseline Scope\)) Tj ET
+0.70 w 0.840 0.880 0.930 RG 46.0 324.0 m 566.0 324.0 l S
+0.150 0.450 0.920 rg 48.0 309.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 308.0 Tm (Section 3.1 - Requirements Engineering:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 259.4 308.0 Tm ( Reviewed elicitation/modeling agents \(e.g., MARE, SpecGen,) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 294.5 Tm (use-story generators\) purely in isolation without downstream AST bindings.) Tj ET
+0.150 0.450 0.920 rg 48.0 279.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 278.0 Tm (Section 3.2 - Code Generation:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 214.1 278.0 Tm ( Surveyed CoT planning \(CodeCoT, PairCoder\) and iterative feedback patterns) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 264.5 Tm (across generic developer/reviewer roles.) Tj ET
+0.150 0.450 0.920 rg 48.0 249.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 248.0 Tm (Section 3.3 - Static Code Checking:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 239.2 248.0 Tm ( Reviewed conceptual vulnerability detection and LLM peer review) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 234.5 Tm (\(GPTLENS, LLIFT, CodeAgent\) without unified runtime blocking gates.) Tj ET
+0.150 0.450 0.920 rg 48.0 219.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 218.0 Tm (Section 3.4 - Testing & Quality Assurance:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 274.5 218.0 Tm ( Surveyed isolated unit-test repair \(CoverUp\) and API/GUI test) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 204.5 Tm (agents \(WhiteFox, RESTSpecIT, GPTDroid\).) Tj ET
+0.150 0.450 0.920 rg 48.0 189.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 188.0 Tm (Section 3.5 - Debugging:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 183.8 188.0 Tm ( Discussed fault localization \(AgentFL, AUTOFL\) and hypothesis-driven repair) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 174.5 Tm (\(AutoSD, ChatRepair, CigaR\).) Tj ET
+0.150 0.450 0.920 rg 48.0 159.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 158.0 Tm (Section 4 - Models, Benchmarks & Protocols:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 279.5 158.0 Tm ( Contrasted proprietary \(GPT-5, Gemini-3-pro, Claude-v4.5\) vs.) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 144.5 Tm (open models \(LLaMA-4, DeepSeek-V3/R1\), single-task benchmarks \(PURE, PROMISE, HumanEval, GSM8K, BugBench,) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 131.0 Tm (Tests4Py\), and agent protocols \(MCP, A2A, ANP, CNP\).) Tj ET
+0.6 w 0.84 0.88 0.93 RG 46.0 38.0 m 566.0 38.0 l S
+BT /F1 8.0 Tf 0.42 0.48 0.58 rg 1 0 0 1 46.0 26.0 Tm (VeriTrace SE \(Production Multi-Agent SE Platform\) - Built on Tang & Runkler \(2026\)) Tj ET
+BT /F2 8.0 Tf 0.25 0.35 0.50 rg 1 0 0 1 516.0 26.0 Tm (Page 1 of 5) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1188 >>
+stream
+0.060 0.090 0.160 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 8.5 Tf 0.580 0.720 0.900 rg 1 0 0 1 46.0 775.0 Tm (VeriTrace SE  |  Research Baseline vs Production Platform Report) Tj ET
+0.150 0.450 0.920 rg 48.0 737.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 736.0 Tm (Section 5 - Five Unresolved Open Challenges:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 284.5 736.0 Tm ( Identified five open problems WITHOUT working software) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 722.5 Tm (implementations: \(1\) deeper SE-specific agent roles & security, \(2\) human-agent coordination &) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 709.0 Tm (intervention timing, \(3\) collecting end-to-end SDLC provenance/runtime data, \(4\) reducing LLM) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 695.5 Tm (computational costs, and \(5\) multi-agent collaborative evaluation.) Tj ET
+0.6 w 0.84 0.88 0.93 RG 46.0 38.0 m 566.0 38.0 l S
+BT /F1 8.0 Tf 0.42 0.48 0.58 rg 1 0 0 1 46.0 26.0 Tm (VeriTrace SE \(Production Multi-Agent SE Platform\) - Built on Tang & Runkler \(2026\)) Tj ET
+BT /F2 8.0 Tf 0.25 0.35 0.50 rg 1 0 0 1 516.0 26.0 Tm (Page 2 of 5) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 11019 >>
+stream
+0.060 0.090 0.160 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 8.5 Tf 0.580 0.720 0.900 rg 1 0 0 1 46.0 775.0 Tm (VeriTrace SE  |  Research Baseline vs Production Platform Report) Tj ET
+0.150 0.450 0.920 rg 46.0 726.0 4.0 16.0 re f
+BT /F2 13.0 Tf 0.080 0.140 0.250 rg 1 0 0 1 58.0 730.0 Tm (3.  Feature-by-Feature Comparison: Research Paper vs. VeriTrace SE) Tj ET
+0.70 w 0.840 0.880 0.930 RG 46.0 722.0 m 566.0 722.0 l S
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 706.0 Tm (The matrix below contrasts what existed conceptually in the baseline paper versus the concrete) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 692.0 Tm (engineering, research, and market-ready capabilities built and running in VeriTrace SE today.) Tj ET
+0.090 0.150 0.270 rg 46.0 656.0 520.0 20.0 re f
+BT /F2 8.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 662.0 Tm (Capability Dimension) Tj ET
+BT /F2 8.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 180.0 662.0 Tm (Original Paper \(Tang & Runkler, 2026\)) Tj ET
+BT /F2 8.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 358.0 662.0 Tm (VeriTrace SE \(Production & Market Upgrade\)) Tj ET
+0.970 0.980 1.000 rg 46.0 611.5 520.0 42.5 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 611.5 520.0 42.5 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 654.0 m 174.0 611.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 654.0 m 352.0 611.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 642.0 Tm (System Form & Execution) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 642.0 Tm (Conceptual literature survey PDF only;) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 630.5 Tm (no runnable code, API, UI, or database.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 642.0 Tm (Full-stack FastAPI + SQLite + Interactive Web) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 630.5 Tm (IDE; single-command launcher with clean server) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 619.0 Tm (shutdown lifespan & health diagnostics.) Tj ET
+1.000 1.000 1.000 rg 46.0 557.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 557.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 611.5 m 174.0 557.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 611.5 m 352.0 557.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 599.5 Tm (SDLC Agent Pipeline) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 599.5 Tm (Reviewed 5 stages separately \(Req,) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 588.0 Tm (Code, Static, Test, Debug\) with) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 576.5 Tm (conceptual agent roles.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 599.5 Tm (9 coordinated executable stages: Security Shield) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 588.0 Tm (-> Requirements -> Architect -> Incremental) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 576.5 Tm (Developer -> QA Tester -> Static Auditor ->) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 565.0 Tm (Debugger -> Docs Writer -> Release Critic.) Tj ET
+0.970 0.980 1.000 rg 46.0 503.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 503.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 557.5 m 174.0 503.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 557.5 m 352.0 503.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 545.5 Tm (Prompt Injection &) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 534.0 Tm (Zero-Trust) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 545.5 Tm (NOT COVERED against indirect LLM-to-LLM) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 534.0 Tm (prompt infection or delimiter spoofing.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 545.5 Tm (Zero-Trust Shield scans prompts/code, assigns) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 534.0 Tm (trust score T, wraps inputs in SHA-256 XML) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 522.5 Tm (<untrusted_data> envelopes, and blocks) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 511.0 Tm (credential exfiltration.) Tj ET
+1.000 1.000 1.000 rg 46.0 461.0 520.0 42.5 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 461.0 520.0 42.5 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 503.5 m 174.0 461.0 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 503.5 m 352.0 461.0 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 491.5 Tm (Static Security Gate) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 491.5 Tm (Discussed LLM code review conceptually) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 480.0 Tm (without deterministic CWE enforcement.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 491.5 Tm (Real Python ast.parse\(\) + regex CWE rules) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 480.0 Tm (\(CWE-78, 89, 95, 327, 502, 798, 74\) that block) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 468.5 Tm (unsafe builds until fixed.) Tj ET
+0.970 0.980 1.000 rg 46.0 395.5 520.0 65.5 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 395.5 520.0 65.5 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 461.0 m 174.0 395.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 461.0 m 352.0 395.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 449.0 Tm (Auto-Healing Test & Debug) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 437.5 Tm (Loop) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 449.0 Tm (Reviewed ChatRepair/AutoSD concepts) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 437.5 Tm (offline without runtime escalation) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 426.0 Tm (guarantees.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 449.0 Tm (Automated pytest sandbox fixes failing) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 437.5 Tm (tests/code immediately \(no premature HITL) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 426.0 Tm (block\), escalates from fast tier to strong) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 414.5 Tm (gpt-4o on repetition, plus 1-click Auto-Fix) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 403.0 Tm (endpoint.) Tj ET
+1.000 1.000 1.000 rg 46.0 341.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 341.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 395.5 m 174.0 341.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 395.5 m 352.0 341.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 383.5 Tm (Traceability Across Stages) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 383.5 Tm (Each SDLC stage studied in isolation;) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 372.0 Tm (no cross-stage artifact link model.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 383.5 Tm (Live Artifact Traceability Graph) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 372.0 Tm (\(REQ->ARCH->FILE/AST-SYM->TEST->SEC->PATCH\)) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 360.5 Tm (computing Graph Consistency Score \(GCS\) & orphan) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 349.0 Tm (rates.) Tj ET
+0.970 0.980 1.000 rg 46.0 287.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 287.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 341.5 m 174.0 287.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 341.5 m 352.0 287.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 329.5 Tm (Cost Optimization \(Sec. 5\)) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 329.5 Tm (Listed as an unsolved future research) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 318.0 Tm (challenge.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 329.5 Tm (Dynamic step router U_t + Low-Cost Economy Mode) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 318.0 Tm (\(~90% cheaper fast-tier routing, $0 AST) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 306.5 Tm (documentation, targeted surgical file edits,) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 295.0 Tm (hard USD budget cap\).) Tj ET
+1.000 1.000 1.000 rg 46.0 233.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 233.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 287.5 m 174.0 233.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 287.5 m 352.0 233.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 275.5 Tm (Human-in-the-Loop \(Sec. 5\)) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 275.5 Tm (Asked when humans should intervene) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 264.0 Tm (without a quantitative policy.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 275.5 Tm (Risk equation R_t = 0.30\(1-C_t\) + 0.30*S_t +) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 264.0 Tm (0.20*D_t + 0.20*L_t triggers live SSE approval) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 252.5 Tm (modals ONLY on persistent failures or high) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 241.0 Tm (security risk.) Tj ET
+0.970 0.980 1.000 rg 46.0 179.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 179.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 233.5 m 174.0 179.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 233.5 m 352.0 179.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 221.5 Tm (Multi-Provider LLM Engine) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 221.5 Tm (Listed GPT-5, Gemini-3-pro, Claude-v4.5) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 210.0 Tm (and open models only in static survey) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 198.5 Tm (tables.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 221.5 Tm (Unified REST runtime supporting OpenAI, Google) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 210.0 Tm (Gemini, Anthropic Claude, and Custom endpoints) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 198.5 Tm (with Balanced Pro / High Quality / Economy) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 187.0 Tm (profiles.) Tj ET
+1.000 1.000 1.000 rg 46.0 125.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 125.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 179.5 m 174.0 125.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 179.5 m 352.0 125.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 167.5 Tm (Collaborative Evaluation) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 156.0 Tm (\(Sec. 5\)) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 167.5 Tm (Noted lack of collaborative benchmarks;) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 156.0 Tm (cited isolated HumanEval/PURE.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 167.5 Tm (Built-in CoSE-Eval benchmark engine evaluating) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 156.0 Tm (pass rate, GCS, security score, cost savings,) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 144.5 Tm (and MAST preventions with CSV & LaTeX table) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 133.0 Tm (export.) Tj ET
+0.6 w 0.84 0.88 0.93 RG 46.0 38.0 m 566.0 38.0 l S
+BT /F1 8.0 Tf 0.42 0.48 0.58 rg 1 0 0 1 46.0 26.0 Tm (VeriTrace SE \(Production Multi-Agent SE Platform\) - Built on Tang & Runkler \(2026\)) Tj ET
+BT /F2 8.0 Tf 0.25 0.35 0.50 rg 1 0 0 1 516.0 26.0 Tm (Page 3 of 5) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 10405 >>
+stream
+0.060 0.090 0.160 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 8.5 Tf 0.580 0.720 0.900 rg 1 0 0 1 46.0 775.0 Tm (VeriTrace SE  |  Research Baseline vs Production Platform Report) Tj ET
+0.150 0.450 0.920 rg 46.0 726.0 4.0 16.0 re f
+BT /F2 13.0 Tf 0.080 0.140 0.250 rg 1 0 0 1 58.0 730.0 Tm (4.  Market-Ready Product & Production Engineering Upgrades) Tj ET
+0.70 w 0.840 0.880 0.930 RG 46.0 722.0 m 566.0 722.0 l S
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 706.0 Tm (To make VeriTrace SE competitive in the modern AI software engineering market \(alongside commercial AI) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 692.0 Tm (builders\) while keeping its verified multi-agent backbone, the following production and UX capabilities) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 678.0 Tm (were engineered:) Tj ET
+0.090 0.150 0.270 rg 46.0 642.0 520.0 20.0 re f
+BT /F2 8.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.0 648.0 Tm (Product Area) Tj ET
+BT /F2 8.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 180.0 648.0 Tm (Gap in Basic Prototypes) Tj ET
+BT /F2 8.5 Tf 1.000 1.000 1.000 rg 1 0 0 1 358.0 648.0 Tm (Production Feature Built in VeriTrace SE) Tj ET
+0.970 0.980 1.000 rg 46.0 586.0 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 586.0 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 640.0 m 174.0 586.0 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 640.0 m 352.0 586.0 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 628.0 Tm (Stack Builder & Auto-Prompt) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 628.0 Tm (Blank prompt boxes forcing users to) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 616.5 Tm (manually write technical stack) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 605.0 Tm (specifications.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 628.0 Tm (Side-by-side Frontend, Backend, Database, Auth &) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 616.5 Tm (DevOps dropdowns/chips that dynamically compose) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 605.0 Tm (a structured engineering prompt in real time) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 593.5 Tm (with runtime compatibility checks.) Tj ET
+1.000 1.000 1.000 rg 46.0 532.0 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 532.0 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 586.0 m 174.0 532.0 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 586.0 m 352.0 532.0 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 574.0 Tm (Interactive Flowcharts &) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 562.5 Tm (Stage Editing) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 574.0 Tm (Static non-clickable workflow diagrams) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 562.5 Tm (with zero inspectability or steering.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 574.0 Tm (Both Workflow DAG and Traceability SVG are fully) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 562.5 Tm (clickable: inspect WHAT was built, HOW/WHERE) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 551.0 Tm (from, edit any stage prompt inline, and) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 539.5 Tm (propagate updates to code/tests.) Tj ET
+0.970 0.980 1.000 rg 46.0 455.0 520.0 77.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 455.0 520.0 77.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 532.0 m 174.0 455.0 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 532.0 m 352.0 455.0 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 520.0 Tm (Live Full-Stack App Preview) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 520.0 Tm (Generated code dumped as text; users) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 508.5 Tm (must manually extract ZIP, install) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 497.0 Tm (packages, and boot servers.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 520.0 Tm (Automatic uvicorn ASGI Preview Gateway serves) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 508.5 Tm (frontend/index.html at '/' alongside backend) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 497.0 Tm (/api/* routes inside an embedded iframe) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 485.5 Tm (\(Desktop/Tablet/Mobile viewports\), Swagger /docs) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 474.0 Tm (link, live logs, and built-in API Endpoint) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 462.5 Tm (Explorer.) Tj ET
+1.000 1.000 1.000 rg 46.0 389.5 520.0 65.5 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 389.5 520.0 65.5 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 455.0 m 174.0 389.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 455.0 m 352.0 389.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 443.0 Tm (SDLC Lifecycle & SE) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 431.5 Tm (Steering) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 443.0 Tm (No structured software lifecycle view) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 431.5 Tm (or engineering term controls.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 443.0 Tm (6-Phase SDLC Stepper \(Requirements ->) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 431.5 Tm (Architecture -> Code -> Testing -> Security ->) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 420.0 Tm (DevOps\) with SE technical-term update chips and) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 408.5 Tm (pre-built Flagship Real-World Presets \(Hospital,) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 397.0 Tm (Campus, FinTech\).) Tj ET
+0.970 0.980 1.000 rg 46.0 335.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 335.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 389.5 m 174.0 335.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 389.5 m 352.0 335.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 377.5 Tm (Full-Stack Contract & ASGI) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 366.0 Tm (Probe) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 377.5 Tm (Separate files generated with) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 366.0 Tm (mismatched routes, missing DOM IDs, or) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 354.5 Tm (startup DB bugs.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 377.5 Tm (Deterministic build order + AST/regex Contract) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 366.0 Tm (Verifier \(API routes, DOM IDs, inline handlers,) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 354.5 Tm (relative fetch URLs\) + live subprocess) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 343.0 Tm (TestClient\(app\) ASGI smoke test before handoff.) Tj ET
+1.000 1.000 1.000 rg 46.0 281.5 520.0 54.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 281.5 520.0 54.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 335.5 m 174.0 281.5 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 335.5 m 352.0 281.5 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 323.5 Tm (Live Code IDE & Snapshot) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 312.0 Tm (Rollback) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 323.5 Tm (Read-only code preview with no safe) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 312.0 Tm (undo if an edit breaks functionality.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 323.5 Tm (Editable file IDE \(Ctrl+S save + instant) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 312.0 Tm (pytest\), + New File creation, file deletion, and) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 300.5 Tm (automatic Version Snapshots before every AI) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 289.0 Tm (edit/fix with 1-click Rollback.) Tj ET
+0.970 0.980 1.000 rg 46.0 216.0 520.0 65.5 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 216.0 520.0 65.5 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 281.5 m 174.0 216.0 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 281.5 m 352.0 216.0 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 269.5 Tm (Production Backend) Tj ET
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 258.0 Tm (Reliability) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 269.5 Tm (Windows proxy/HTTP2 errors, lost) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 258.0 Tm (site-packages in subprocesses, orphan) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 246.5 Tm (child servers, generic crashes.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 269.5 Tm (Proxy-immune HTTP/1.1 multi-provider REST client) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 258.0 Tm (with 4x retry, isolated pytest config, FastAPI) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 246.5 Tm (lifespan child process cleanup, post-edit 2-pass) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 235.0 Tm (Debugger self-healing, and /api/system-check) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 223.5 Tm (telemetry.) Tj ET
+1.000 1.000 1.000 rg 46.0 139.0 520.0 77.0 re f
+0.50 w 0.860 0.900 0.950 RG 46.0 139.0 520.0 77.0 re S
+0.50 w 0.860 0.900 0.950 RG 174.0 216.0 m 174.0 139.0 l S
+0.50 w 0.860 0.900 0.950 RG 352.0 216.0 m 352.0 139.0 l S
+BT /F2 8.6 Tf 0.080 0.140 0.250 rg 1 0 0 1 52.0 204.0 Tm (Auto Documentation & DevOps) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 204.0 Tm (Manual setup instructions missing) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 192.5 Tm (dependencies, CI, or container) Tj ET
+BT /F1 8.5 Tf 0.350 0.380 0.440 rg 1 0 0 1 180.0 181.0 Tm (configuration.) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 204.0 Tm (Zero-token AST Docs Writer generates formatted) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 192.5 Tm (Markdown README.md & docs/DOCUMENTATION.md with) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 181.0 Tm (Mermaid diagrams; DevOps scaffolder outputs) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 169.5 Tm (matched requirements.txt, .gitignore,) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 158.0 Tm (Dockerfile, docker-compose.yml, and GitHub CI) Tj ET
+BT /F1 8.5 Tf 0.050 0.350 0.220 rg 1 0 0 1 358.0 146.5 Tm (workflow.) Tj ET
+0.6 w 0.84 0.88 0.93 RG 46.0 38.0 m 566.0 38.0 l S
+BT /F1 8.0 Tf 0.42 0.48 0.58 rg 1 0 0 1 46.0 26.0 Tm (VeriTrace SE \(Production Multi-Agent SE Platform\) - Built on Tang & Runkler \(2026\)) Tj ET
+BT /F2 8.0 Tf 0.25 0.35 0.50 rg 1 0 0 1 516.0 26.0 Tm (Page 4 of 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 6367 >>
+stream
+0.060 0.090 0.160 rg 0.0 766.0 612.0 26.0 re f
+BT /F2 8.5 Tf 0.580 0.720 0.900 rg 1 0 0 1 46.0 775.0 Tm (VeriTrace SE  |  Research Baseline vs Production Platform Report) Tj ET
+0.150 0.450 0.920 rg 46.0 726.0 4.0 16.0 re f
+BT /F2 13.0 Tf 0.080 0.140 0.250 rg 1 0 0 1 58.0 730.0 Tm (5.  Runtime Resilience & Verification Safeguards) Tj ET
+0.70 w 0.840 0.880 0.930 RG 46.0 722.0 m 566.0 722.0 l S
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 706.0 Tm (Production software requires deterministic verification rather than trusting unvalidated LLM text outputs.) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 692.0 Tm (Every generated artifact in VeriTrace SE passes through hardened runtime safeguards:) Tj ET
+0.150 0.450 0.920 rg 48.0 675.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 674.0 Tm (1. Multi-Provider Network & Model Resilience:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 289.6 674.0 Tm ( Hot-reloads .env settings per run without server restart,) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 660.5 Tm (connects cleanly to OpenAI, Google Gemini, Anthropic Claude, or Custom endpoints via HTTP/1.1) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 647.0 Tm (\(trust_env=False\) with 4x retry, reasoning-model handling, and 1-shot JSON repair.) Tj ET
+0.150 0.450 0.920 rg 48.0 632.0 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 630.5 Tm (2. Isolated Sandbox & Live Execution:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 249.3 630.5 Tm ( Strips sensitive secrets \(OPENAI_*, API_KEY, TOKEN, AWS_*\) from) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 617.0 Tm (child environments while preserving Python site-packages paths so pytest, uvicorn, and FastAPI run) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 603.5 Tm (cleanly with strict timeouts and path-traversal sanitization.) Tj ET
+0.150 0.450 0.920 rg 48.0 588.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 587.0 Tm (3. Automatic Error Recovery & Escalation:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 269.4 587.0 Tm ( Incremental step-by-step multi-file builder passes extracted) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 573.5 Tm (@app routes and HTML DOM IDs between backend and frontend files to avoid interface mismatches; if pytest) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 560.0 Tm (fails, DebuggerAgent repairs code or tests immediately and escalates to strong models on repeated) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 546.5 Tm (failures.) Tj ET
+0.150 0.450 0.920 rg 48.0 531.5 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 530.0 Tm (4. Non-Blocking Version Control & Snapshots:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 284.5 530.0 Tm ( Every AI edit, manual file save, stage update, and Auto-Fix) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 516.5 Tm (automatically records a timestamped JSON snapshot outside workspace/ \(up to 15 retained\), letting) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 503.0 Tm (engineers restore prior states in one click and restart live previews.) Tj ET
+0.150 0.450 0.920 rg 48.0 488.0 5.0 5.0 re f
+BT /F2 9.5 Tf 0.090 0.140 0.240 rg 1 0 0 1 60.0 486.5 Tm (5. Exportable Production Deliverables:) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 254.3 486.5 Tm ( Every project ZIP packages clean application code, pytest test) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 473.0 Tm (suites, formatted README & technical docs with Mermaid graphs, matched requirements.txt, .gitignore, and) Tj ET
+BT /F1 9.5 Tf 0.200 0.250 0.330 rg 1 0 0 1 60.0 459.5 Tm (optional Dockerfile / docker-compose.yml / GitHub Actions CI.) Tj ET
+0.150 0.450 0.920 rg 46.0 433.0 4.0 16.0 re f
+BT /F2 13.0 Tf 0.080 0.140 0.250 rg 1 0 0 1 58.0 437.0 Tm (6.  Quick Verification & Deployment Summary) Tj ET
+0.70 w 0.840 0.880 0.930 RG 46.0 429.0 m 566.0 429.0 l S
+0.950 0.970 1.000 rg 46.0 365.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 46.0 365.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 46.0 410.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 54.0 397.0 Tm (BACKEND RUNTIME) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 54.0 382.0 Tm (FastAPI + Uvicorn) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 54.0 370.0 Tm (Lifespan Cleanup + Security Headers) Tj ET
+0.950 0.970 1.000 rg 178.5 365.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 178.5 365.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 178.5 410.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 186.5 397.0 Tm (SANDBOX VERIFIER) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 186.5 382.0 Tm (AST + Pytest Gate) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 186.5 370.0 Tm (Real CWE Audit & TestClient Checks) Tj ET
+0.950 0.970 1.000 rg 311.0 365.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 311.0 365.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 311.0 410.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 319.0 397.0 Tm (USER PROTECTION) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 319.0 382.0 Tm (15 Auto-Snapshots) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 319.0 370.0 Tm (1-Click Restore + Targeted Undo) Tj ET
+0.950 0.970 1.000 rg 443.5 365.0 122.5 48.0 re f
+0.80 w 0.800 0.860 0.950 RG 443.5 365.0 122.5 48.0 re S
+0.150 0.450 0.920 rg 443.5 410.0 122.5 3.0 re f
+BT /F2 7.8 Tf 0.350 0.430 0.550 rg 1 0 0 1 451.5 397.0 Tm (EXPORT ARTIFACTS) Tj ET
+BT /F2 12.0 Tf 0.070 0.150 0.300 rg 1 0 0 1 451.5 382.0 Tm (ZIP + Tech Docs) Tj ET
+BT /F1 7.4 Tf 0.400 0.480 0.580 rg 1 0 0 1 451.5 370.0 Tm (Code + Tests + Docker/CI + PDF Report) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 351.0 Tm (Conclusion: Compared to Tang & Runkler \(2026\), VeriTrace SE advances multi-agent software engineering from) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 337.0 Tm (an academic survey of disconnected SDLC stages into a fault-tolerant, verifiable, cost-controlled,) Tj ET
+BT /F1 9.8 Tf 0.180 0.220 0.300 rg 1 0 0 1 46.0 323.0 Tm (interactive development studio ready for practical real-world workflows.) Tj ET
+0.6 w 0.84 0.88 0.93 RG 46.0 38.0 m 566.0 38.0 l S
+BT /F1 8.0 Tf 0.42 0.48 0.58 rg 1 0 0 1 46.0 26.0 Tm (VeriTrace SE \(Production Multi-Agent SE Platform\) - Built on Tang & Runkler \(2026\)) Tj ET
+BT /F2 8.0 Tf 0.25 0.35 0.50 rg 1 0 0 1 516.0 26.0 Tm (Page 5 of 5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000142 00000 n 
+0000000239 00000 n 
+0000000341 00000 n 
+0000000436 00000 n 
+0000008283 00000 n 
+0000008429 00000 n 
+0000009668 00000 n 
+0000009814 00000 n 
+0000020886 00000 n 
+0000021034 00000 n 
+0000031492 00000 n 
+0000031640 00000 n 
+0000038059 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+38207
+%%EOF

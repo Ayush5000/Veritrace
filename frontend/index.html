@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriTrace SE — Multi-Agent Software Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=11" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">VT</div>
+        <div>
+          <div class="brand-title">VeriTrace SE</div>
+          <div class="brand-sub">Multi-Agent Software Builder</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="launch">
+          <span class="nav-icon">✨</span><span>New Project</span>
+        </button>
+        <button class="nav-item" data-view="studio">
+          <span class="nav-icon">🤖</span><span>SDLC Workflow</span>
+        </button>
+        <button class="nav-item" data-view="preview">
+          <span class="nav-icon">🌐</span><span>Live App Preview</span>
+        </button>
+        <button class="nav-item" data-view="code">
+          <span class="nav-icon">💻</span><span>Code &amp; Tests</span>
+        </button>
+        <button class="nav-item" data-view="docs">
+          <span class="nav-icon">📘</span><span>Documentation</span>
+        </button>
+        <button class="nav-item" data-view="traceability">
+          <span class="nav-icon">🔗</span><span>Interactive Links</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span><span>AI API &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Your Projects</div>
+        <input id="project-search" type="text" placeholder="Search builds…" oninput="filterSidebarProjects()" style="padding:6px 9px;font-size:12px;" />
+        <div id="sidebar-projects" class="project-list">
+          <div class="muted small">No projects yet.</div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary btn-sm" style="width:100%;text-align:left;display:flex;align-items:center;gap:8px;" onclick="downloadComparisonPdf()">
+        <span>📄</span><span>Paper vs Platform PDF</span>
+      </button>
+
+      <div class="api-status-pill" onclick="switchView('settings')">
+        <span class="status-dot" id="api-dot"></span>
+        <span id="api-status-text">Checking OpenAI key…</span>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">New Project</h1>
+          <div class="subtitle" id="page-subtitle">Pick your tech stack &amp; tools — the prompt auto-writes itself and the agent team builds, verifies, previews &amp; documents your app.</div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-info" id="active-run-badge" style="display:none;"></span>
+          <button class="btn btn-primary" id="top-preview-btn" style="display:none;" onclick="openLivePreviewTab()">🌐 Run Live App</button>
+          <button class="btn btn-secondary" id="rerun-btn" style="display:none;" onclick="rerunActiveProject(false)">↻ Re-Run</button>
+          <button class="btn btn-secondary" id="download-zip-btn" style="display:none;" onclick="downloadActiveZip()">⬇ ZIP</button>
+          <button class="btn btn-primary" onclick="switchView('launch')">+ New Project</button>
+        </div>
+      </header>
+
+      <!-- Human Review Banner -->
+      <div id="hitl-banner" class="hitl-banner" style="display:none;">
+        <div>
+          <strong>⚠ Human Review Needed</strong>
+          <div id="hitl-banner-reason" class="small"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openHitlModal()">Review &amp; Continue</button>
+      </div>
+
+      <!-- Run Error Banner -->
+      <div id="error-banner" class="hitl-banner" style="display:none;background:rgba(248,113,113,0.16);border-color:#f87171;color:#fecaca;">
+        <div style="flex:1;min-width:220px;">
+          <strong>✕ Run Failed — Exact Reason:</strong>
+          <div id="error-banner-reason" class="small" style="font-family:var(--font-mono);margin-top:3px;word-break:break-word;"></div>
+        </div>
+        <div class="row gap-8">
+          <button class="btn btn-primary btn-sm" onclick="rerunActiveProject(false)">↻ Re-Run (Live AI)</button>
+          <button class="btn btn-secondary btn-sm" onclick="rerunActiveProject(true)">▶ Run Demo Preview</button>
+          <button class="btn btn-secondary btn-sm" onclick="switchView('settings')">API Settings</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: NEW PROJECT (TECH STACK DROPDOWNS + AUTO-PROMPT BUILDER) -->
+      <section class="view active" id="view-launch">
+        <div class="grid-launch">
+          <div class="card">
+            <h3>1. Project &amp; Stack Builder <span class="small muted">(Selecting tools auto-writes your prompt!)</span></h3>
+
+            <div class="grid-3 gap-12">
+              <div>
+                <label>Project Name</label>
+                <input id="proj-title" type="text" oninput="syncStackPrompt()" placeholder="e.g., Hospital Patient Portal" value="Hospital Patient & Appointment Portal" />
+              </div>
+              <div>
+                <label>Project Scale</label>
+                <select id="proj-size">
+                  <option value="small">Small (1–2 files — quick module)</option>
+                  <option value="medium" selected>Medium (4–6 files — full-stack + tests)</option>
+                  <option value="large">Large (6–10+ files — enterprise layers)</option>
+                </select>
+              </div>
+              <div>
+                <label>AI Build Quality</label>
+                <select id="proj-quality">
+                  <option value="balanced" selected>Balanced Pro (Strong Code + Fast QA)</option>
+                  <option value="high_quality">Max Quality (Strong Frontier All Stages)</option>
+                  <option value="economy">Economy (Fast Tier Low-Cost)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Tech Stack Dropdowns -->
+            <div class="stack-panel mt-12">
+              <div class="row-between mb-8">
+                <strong>🛠 Software Engineering Tech Stack &amp; Tools</strong>
+                <span class="small muted">Every selection auto-updates the prompt below</span>
+              </div>
+
+              <div class="grid-2 gap-12">
+                <div>
+                  <label>Frontend Technology</label>
+                  <select id="stack-frontend" onchange="syncStackPrompt()">
+                    <option value="HTML5 + CSS3 + Vanilla JS (Zero-Build — runs live on-site!)" selected>HTML5 + CSS3 + Vanilla JS (Runs Live On-Site!)</option>
+                    <option value="Tailwind CSS + HTML5 + JS (CDN — runs live on-site!)">Tailwind CSS + HTML5/JS (Runs Live On-Site!)</option>
+                    <option value="Bootstrap 5 + HTML5 + JS (CDN — runs live on-site!)">Bootstrap 5 + HTML/JS (Runs Live On-Site!)</option>
+                    <option value="React + Vite (SPA)">React + Vite (SPA)</option>
+                    <option value="Next.js (App Router + TypeScript)">Next.js (App Router)</option>
+                    <option value="Vue 3 + Vite">Vue 3 + Vite</option>
+                    <option value="Angular (TypeScript)">Angular</option>
+                    <option value="SvelteKit">SvelteKit</option>
+                    <option value="Jinja2 Server-Side Templates">Jinja2 Templates (SSR)</option>
+                    <option value="Streamlit (Python Dashboard UI)">Streamlit (Python UI)</option>
+                    <option value="Gradio (Python AI UI)">Gradio (Python AI UI)</option>
+                    <option value="None (Backend / CLI / Library Only)">None (Backend / CLI Only)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Backend Technology</label>
+                  <select id="stack-backend" onchange="syncStackPrompt()">
+                    <option value="FastAPI (Python — native live run & pytest!)" selected>FastAPI (Python — Native Live Run &amp; Test!)</option>
+                    <option value="Flask (Python — native live run!)">Flask (Python — Native Live Run!)</option>
+                    <option value="Django + Django REST Framework (Python)">Django + DRF (Python)</option>
+                    <option value="Node.js + Express (REST API)">Node.js + Express</option>
+                    <option value="NestJS (TypeScript)">NestJS (TypeScript)</option>
+                    <option value="Spring Boot (Java)">Spring Boot (Java)</option>
+                    <option value="Go (Gin / Fiber)">Go (Gin / Fiber)</option>
+                    <option value="ASP.NET Core (C#)">ASP.NET Core</option>
+                    <option value="Python Standard Library / CLI (No web server)">Python CLI / Library Only</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Database &amp; Storage</label>
+                  <select id="stack-database" onchange="syncStackPrompt()">
+                    <option value="SQLite (Built-in sqlite3 — zero-config live run!)" selected>SQLite (Built-in — Zero-Config Live Run!)</option>
+                    <option value="PostgreSQL + SQLAlchemy">PostgreSQL + SQLAlchemy</option>
+                    <option value="MySQL">MySQL</option>
+                    <option value="MongoDB (NoSQL)">MongoDB</option>
+                    <option value="Redis (Cache & Sessions)">Redis</option>
+                    <option value="JSON File / In-Memory Store">JSON File / In-Memory Store</option>
+                    <option value="None">None</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Authentication &amp; Security</label>
+                  <select id="stack-auth" onchange="syncStackPrompt()">
+                    <option value="None (Public / No Login)" selected>None (Open App)</option>
+                    <option value="JWT + PBKDF2 Salted Password Hashing">JWT + PBKDF2 Password Hashing</option>
+                    <option value="Role-Based Access Control (Admin / Editor / Viewer)">RBAC (Admin / Editor / Viewer)</option>
+                    <option value="Session Cookie Auth">Session Cookie Auth</option>
+                    <option value="OAuth2 + API Key Rate Limiting">OAuth2 + API Key + Rate Limiter</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="mt-8">SDLC Non-Functional Requirements (NFRs) &amp; Engineering Standards</label>
+              <div class="tool-chips" id="sdlc-nfr-chips">
+                <label class="tool-chip"><input type="checkbox" value="Idempotent SQLite seed data on startup so UI loads populated" checked onchange="syncStackPrompt()" /> Seed Sample Data</label>
+                <label class="tool-chip"><input type="checkbox" value="Strict Pydantic validation & explicit HTTP 400/404/409/422 JSON errors" checked onchange="syncStackPrompt()" /> Validation &amp; 4xx Errors</label>
+                <label class="tool-chip"><input type="checkbox" value="Live search, status workflow transitions, and KPI analytics cards" checked onchange="syncStackPrompt()" /> Search &amp; State Flow</label>
+                <label class="tool-chip"><input type="checkbox" value="Normalized SQLite tables with audit timestamps" checked onchange="syncStackPrompt()" /> DB Normalization</label>
+                <label class="tool-chip"><input type="checkbox" value="CSV report export endpoint (/api/export)" checked onchange="syncStackPrompt()" /> CSV Report Export</label>
+              </div>
+
+              <label class="mt-8">Testing, DevOps &amp; Engineering Tools (Click to toggle into prompt)</label>
+              <div class="tool-chips" id="stack-tools">
+                <label class="tool-chip"><input type="checkbox" value="pytest automated API/unit tests" checked onchange="syncStackPrompt()" /> pytest</label>
+                <label class="tool-chip"><input type="checkbox" value="Swagger / OpenAPI interactive docs" checked onchange="syncStackPrompt()" /> OpenAPI / Swagger</label>
+                <label class="tool-chip"><input type="checkbox" value="Input validation & OWASP/CWE security checks" checked onchange="syncStackPrompt()" /> Security Guard</label>
+                <label class="tool-chip"><input type="checkbox" value="Docker & docker-compose.yml" onchange="syncStackPrompt()" /> Docker</label>
+                <label class="tool-chip"><input type="checkbox" value="GitHub Actions CI workflow" onchange="syncStackPrompt()" /> GitHub CI</label>
+                <label class="tool-chip"><input type="checkbox" value="Mermaid architecture diagram & full README docs" checked onchange="syncStackPrompt()" /> Architecture Docs</label>
+              </div>
+              <div id="runtime-compat-note" class="small mt-8 text-green">
+                ✓ Native Live Stack selected: This app will run and test directly inside Live App Preview!
+              </div>
+            </div>
+
+            <label>2. What Should This App Do? (Your Core Features)</label>
+            <textarea id="proj-features" rows="4" oninput="syncStackPrompt()" placeholder="Describe what the user can do in the app...">Build a complete Task & Expense Manager web app where users can create, search, filter by category/priority, mark complete/pending, view summary analytics cards, and delete items with full persistence.</textarea>
+
+            <label>3. Auto-Generated Full Engineering Prompt (Editable — Updates Live from Dropdowns!)</label>
+            <textarea id="proj-prompt" rows="6"></textarea>
+
+            <label>Optional: Existing Code to Extend or Review</label>
+            <textarea id="proj-existing" rows="2" placeholder="Leave blank to generate from scratch..."></textarea>
+
+            <div class="row-between mt-12">
+              <div class="row gap-12">
+                <button class="btn btn-primary btn-lg" id="start-run-btn" onclick="launchProject()">🚀 Build &amp; Verify Full Project</button>
+                <label class="toggle-inline">
+                  <input type="checkbox" id="proj-demo-mode" checked />
+                  <span>Demo Preview Mode ($0 API cost, real runnable app + pytest)</span>
+                </label>
+              </div>
+            </div>
+
+            <details class="advanced-box mt-12">
+              <summary>Advanced Agent Settings (Auto-Fix Limit, Safety Guards &amp; Budget)</summary>
+              <div class="grid-2 gap-12 mt-8">
+                <div>
+                  <label>Max Auto-Fix Loops</label>
+                  <input id="proj-max-iters" type="number" min="0" max="6" value="3" />
+                </div>
+                <div>
+                  <label>Spend Safety Cap (USD)</label>
+                  <input id="proj-budget" type="number" step="0.10" min="0.05" max="50" value="1.00" />
+                </div>
+              </div>
+              <div class="checks-row mt-8">
+                <label class="toggle-inline"><input type="checkbox" id="chk-shield" checked /> Security Shield</label>
+                <label class="toggle-inline"><input type="checkbox" id="chk-trace" checked /> Requirement Traceability</label>
+                <label class="toggle-inline"><input type="checkbox" id="chk-mast" checked /> Anti-Loop Guard</label>
+                <label class="toggle-inline"><input type="checkbox" id="chk-hitl" checked /> Pause on High Risk</label>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <h3>🏆 Flagship Real-World Final Year Presets</h3>
+            <p class="small muted">Production-grade multi-feature applications — click any preset to load full SDLC spec:</p>
+            <div class="preset-stack">
+              <button class="preset-btn" onclick="loadPreset('hospital_web')">
+                <strong>🏥 Hospital Patient &amp; Appointment Portal</strong>
+                <span class="small muted">Triage KPIs + Doctor Assignment + Visit Workflow + Search + CSV + pytest</span>
+              </button>
+              <button class="preset-btn" onclick="loadPreset('campus_web')">
+                <strong>🎓 Campus Placement &amp; Recruitment ERP</strong>
+                <span class="small muted">Student Applications + CGPA Tracking + Interview Stages + Offer KPIs</span>
+              </button>
+              <button class="preset-btn" onclick="loadPreset('fintech_web')">
+                <strong>💳 FinTech Invoice &amp; Expense Ledger SaaS</strong>
+                <span class="small muted">Portfolio Valuation + Receivables + Settlement Lifecycle + CSV Audit</span>
+              </button>
+              <button class="preset-btn" onclick="loadPreset('auth_web')">
+                <strong>🔐 Enterprise Zero-Trust Auth &amp; RBAC Gateway</strong>
+                <span class="small muted">Tailwind CDN + FastAPI + SQLite + PBKDF2 + Signed Tokens + RBAC</span>
+              </button>
+              <button class="preset-btn" onclick="loadPreset('inventory_web')">
+                <strong>📦 Inventory &amp; Stock Alert Dashboard</strong>
+                <span class="small muted">Bootstrap 5 + FastAPI + Low-Stock Alerts + Valuation + Docker</span>
+              </button>
+              <button class="preset-btn preset-warn" onclick="loadPreset('injection')">
+                <strong>🛡 Prompt-Injection Security Test</strong>
+                <span class="small muted">Test how Security Shield catches &amp; blocks hijacks</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: INTERACTIVE AGENT WORKFLOW -->
+      <section class="view" id="view-studio">
+        <div class="card mb-12">
+          <div class="row-between mb-8">
+            <h3>📐 Software Engineering SDLC Lifecycle</h3>
+            <span class="small muted">End-to-end verified engineering workflow</span>
+          </div>
+          <div id="sdlc-stepper" class="sdlc-stepper"></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h3>Interactive Multi-Agent Flowchart — <span class="small" style="color:var(--accent);">Click ANY agent node to inspect WHAT it built, HOW/WHERE from, &amp; update using SE technical terms!</span></h3>
+            <div class="legend">
+              <span class="dot idle"></span> Waiting
+              <span class="dot running"></span> Working
+              <span class="dot done"></span> Done
+              <span class="dot paused"></span> Attention
+            </div>
+          </div>
+          <div class="dag-container">
+            <svg id="agent-dag-svg" viewBox="0 0 1120 265" width="100%" height="245"></svg>
+          </div>
+
+          <!-- Interactive Per-Stage Inspector + Inline Edit Box -->
+          <div id="agent-inspector" class="inspector-box mt-12" style="display:none;">
+            <div class="row-between mb-8">
+              <div>
+                <strong id="inspector-title">Agent Output</strong>
+                <div id="inspector-provenance" class="small muted mt-2"></div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="closeInspector()">Close</button>
+            </div>
+            <div id="inspector-body" class="inspector-body"></div>
+
+            <!-- Inline Change Prompt Right Inside the Agent Inspector! -->
+            <div id="inspector-edit-box" class="stage-edit-panel mt-12">
+              <div class="row-between mb-4">
+                <strong class="small" style="color:var(--accent);">✏ Software Engineer Stage Update (Technical Terms Supported):</strong>
+                <label class="toggle-inline small" id="propagate-wrap">
+                  <input type="checkbox" id="stage-propagate-chk" checked /> Also update code &amp; tests to match
+                </label>
+              </div>
+              <div id="se-term-chips" class="tool-chips mb-8"></div>
+              <div class="row gap-8" style="align-items:stretch;">
+                <input id="stage-edit-input" type="text" style="flex:1;" placeholder="e.g., Add NFR pagination & HTTP 422 validation, or normalize DB schema..." />
+                <button class="btn btn-primary btn-sm" id="stage-edit-btn" onclick="applyStageEdit()">Apply SE Update</button>
+              </div>
+              <div id="stage-edit-status" class="small mt-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-row mt-16">
+          <div class="stat-pill"><span class="muted">Status:</span> <strong id="kpi-status">—</strong></div>
+          <div class="stat-pill"><span class="muted">Files Built:</span> <strong id="kpi-files">0</strong></div>
+          <div class="stat-pill"><span class="muted">Tests:</span> <strong id="kpi-pass">—</strong></div>
+          <div class="stat-pill"><span class="muted">Security:</span> <strong id="kpi-sec">—</strong></div>
+          <div class="stat-pill"><span class="muted">Fixes Applied:</span> <strong id="kpi-fixes">0</strong></div>
+          <button class="btn btn-primary btn-sm" id="studio-launch-preview-btn" style="display:none;" onclick="openLivePreviewTab()">🌐 Test Running App Live →</button>
+        </div>
+
+        <div class="card mt-16">
+          <div class="row-between mb-8">
+            <h3>Live Agent Team Conversation &amp; Handoffs</h3>
+            <span class="small muted" id="event-count">0 steps</span>
+          </div>
+          <div id="event-feed" class="chat-feed">
+            <div class="muted small">Start a project to watch Requirements → Architect → Developer → QA Tester → Code Reviewer → Debugger → Docs Writer collaborate step-by-step.</div>
+          </div>
+        </div>
+
+        <details class="card subtle-details mt-16">
+          <summary class="small muted" style="cursor:pointer;">Optional: View API Token Usage &amp; Smart Model Routing</summary>
+          <div class="kpi-row mt-12">
+            <div class="stat-pill"><span class="muted">Tokens:</span> <strong id="usage-tokens">0</strong></div>
+            <div class="stat-pill"><span class="muted">Est. Cost:</span> <strong id="usage-cost">$0.0000</strong></div>
+            <div class="stat-pill"><span class="muted">Low-Cost Savings:</span> <strong class="text-green" id="usage-savings">0%</strong></div>
+          </div>
+          <div id="routing-table-wrap" class="table-wrap mt-12"></div>
+        </details>
+      </section>
+
+      <!-- VIEW 3: LIVE APP PREVIEW (RUN & USE GENERATED APP RIGHT INSIDE OUR APP!) -->
+      <section class="view" id="view-preview">
+        <div class="card mb-12">
+          <div class="row-between">
+            <div class="row gap-8">
+              <button class="btn btn-primary btn-sm" onclick="startPreviewOnsite(true)">▶ Start / Restart Live App</button>
+              <button class="btn btn-danger btn-sm" id="stop-preview-btn" style="display:none;" onclick="stopPreviewOnsite()">■ Stop Server</button>
+              <a class="btn btn-secondary btn-sm" id="open-preview-link" style="display:none;" target="_blank">↗ Open Full Tab</a>
+              <a class="btn btn-secondary btn-sm" id="open-swagger-link" style="display:none;" target="_blank">📚 API Docs</a>
+              <button class="btn btn-secondary btn-sm" onclick="runTestsOnsite()">🧪 Run pytest</button>
+              <button class="btn btn-secondary btn-sm" onclick="autoFixTestsOnsite()">✨ Auto-Fix Failing Tests</button>
+            </div>
+            <div class="row gap-8">
+              <button class="btn btn-secondary btn-sm" onclick="setPreviewWidth('100%')">🖥 Desktop</button>
+              <button class="btn btn-secondary btn-sm" onclick="setPreviewWidth('768px')">📱 Tablet</button>
+              <button class="btn btn-secondary btn-sm" onclick="setPreviewWidth('390px')">📲 Mobile</button>
+            </div>
+          </div>
+          <div id="onsite-status" class="small muted mt-8">Click <strong>Start / Restart Live App</strong> to run the generated web application right here!</div>
+        </div>
+
+        <!-- Quick Live Edit / Bug-Fix Bar Above Preview -->
+        <div class="card mb-12">
+          <div class="row-between mb-4">
+            <strong class="small">🛠 Report Bug / Request Change While Running App <span class="muted">(Inspects live server logs, pytest &amp; frontend-backend contracts + auto-repairs!)</span></strong>
+          </div>
+          <div class="row gap-8" style="align-items:stretch;">
+            <input id="preview-edit-input" type="text" style="flex:1;" placeholder="e.g., Fix error when clicking submit button, add priority filter, or change theme to emerald..." />
+            <button class="btn btn-primary" id="preview-edit-btn" onclick="applyPreviewQuickEdit()">🛠 Fix / Update &amp; Refresh App</button>
+          </div>
+          <div id="preview-edit-status" class="small mt-4"></div>
+        </div>
+
+        <!-- Embedded Running Application Frame -->
+        <div class="card" id="preview-stage-card">
+          <div id="preview-empty-msg" class="muted small" style="padding:36px 16px;text-align:center;">
+            No live web preview started yet. Build a <strong>Full-Stack Web App</strong> and click <strong>▶ Start / Restart Live App</strong> — your running app will appear right here!
+          </div>
+          <div id="preview-frame-wrap" style="display:none;text-align:center;">
+            <iframe id="preview-iframe" style="width:100%;height:500px;border:1px solid var(--border);border-radius:10px;background:#fff;margin:0 auto;display:block;transition:width 0.2s;"></iframe>
+          </div>
+        </div>
+
+        <!-- Live API Endpoint Tester -->
+        <details class="card mt-16" id="api-explorer-details">
+          <summary style="cursor:pointer;font-weight:600;">🔌 Quick Backend API Explorer &amp; Request Tester <span class="small muted">(Auto-detected from FastAPI routes)</span></summary>
+          <div class="mt-12">
+            <div id="api-endpoint-pills" class="tool-chips mb-8"></div>
+            <div class="row gap-8" style="align-items:stretch;">
+              <select id="proxy-method" style="width:110px;">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+              <input id="proxy-path" type="text" style="flex:1;" value="/api/items" placeholder="/api/..." />
+              <button class="btn btn-primary btn-sm" onclick="sendProxyRequest()">Send Request</button>
+            </div>
+            <textarea id="proxy-body" rows="2" class="mt-8" placeholder='Optional JSON body for POST/PUT (e.g. {"title": "Test Item"})'></textarea>
+            <pre id="proxy-response" class="terminal-output mt-8">Click a detected endpoint pill above or enter a path and click Send Request.</pre>
+          </div>
+        </details>
+
+        <!-- Python CLI Runner & Server Logs -->
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <div class="row-between mb-8">
+              <h3>▶ Run Python CLI / Script</h3>
+              <button class="btn btn-secondary btn-sm" onclick="runAppOnsite()">Run main.py / app.py</button>
+            </div>
+            <div class="grid-2 gap-8 mb-8">
+              <input id="cli-args" type="text" placeholder="Optional CLI args (e.g. --help)" />
+              <input id="cli-stdin" type="text" placeholder="Optional stdin input" />
+            </div>
+            <pre id="cli-output" class="terminal-output">Click "Run main.py / app.py" to execute and see live stdout/stderr.</pre>
+          </div>
+
+          <div class="card">
+            <div class="row-between mb-8">
+              <h3>📜 Live App Server Logs</h3>
+              <button class="btn btn-secondary btn-sm" onclick="refreshPreviewLogs()">↻ Refresh Logs</button>
+            </div>
+            <pre id="preview-logs-box" class="terminal-output">Server logs appear here while Live App Preview is running.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: CODE & TESTS -->
+      <section class="view" id="view-code">
+        <div class="card mb-12">
+          <div class="row-between mb-8">
+            <h3>✨ Make a Targeted Change (Low API Cost)</h3>
+            <span class="small muted">Only updates the affected file(s), re-runs pytest &amp; refreshes preview</span>
+          </div>
+          <div class="row gap-8" style="align-items:stretch;">
+            <input id="edit-instruction" type="text" style="flex:1;" placeholder="e.g., Add CSV export endpoint in app.py and download button in frontend..." />
+            <button class="btn btn-primary" id="apply-edit-btn" onclick="applyTargetedEdit()">Apply Change</button>
+          </div>
+          <div id="edit-file-targets" class="checks-row mt-8"></div>
+          <div id="edit-status" class="small mt-8"></div>
+        </div>
+
+        <div class="grid-sidebar-code">
+          <div class="card">
+            <div class="row-between mb-8">
+              <h3>Generated Files</h3>
+              <div class="row gap-8">
+                <button class="btn btn-secondary btn-sm" onclick="promptNewFile()">+ File</button>
+                <button class="btn btn-secondary btn-sm" onclick="downloadActiveZip()">⬇ ZIP</button>
+              </div>
+            </div>
+            <div id="file-list" class="file-list">
+              <div class="muted small">No files yet.</div>
+            </div>
+            <div class="divider"></div>
+            <label class="mt-2">Version Snapshots (Rollback)</label>
+            <div class="row gap-8 mt-4">
+              <select id="snapshot-select" style="flex:1;font-size:11.5px;padding:6px 8px;">
+                <option value="">No snapshots yet</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" onclick="restoreSelectedSnapshot()">↺ Restore</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row-between mb-8">
+              <div class="row gap-8">
+                <h3 id="code-viewer-title" style="margin:0;">Select a file</h3>
+                <span class="small muted" id="editor-meta"></span>
+              </div>
+              <div class="row gap-8">
+                <button class="btn btn-primary btn-sm" id="save-file-btn" onclick="saveCurrentCodeFile()">💾 Save &amp; Test</button>
+                <button class="btn btn-secondary btn-sm" onclick="runTestsOnsite()">🧪 Run pytest</button>
+                <button class="btn btn-secondary btn-sm" onclick="autoFixTestsOnsite()">✨ Auto-Fix Tests</button>
+                <button class="btn btn-secondary btn-sm" onclick="copyCurrentCode()">Copy</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteCurrentCodeFile()">🗑</button>
+              </div>
+            </div>
+            <textarea id="code-editor" class="code-editor" spellcheck="false" placeholder="// Select or create a file to view and edit (Ctrl+S saves & runs pytest)..."></textarea>
+            <div id="file-save-status" class="small mt-4"></div>
+            <h3 class="mt-16">Automated Test Output (pytest)</h3>
+            <pre id="pytest-output" class="terminal-output">Not executed yet.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: DOCUMENTATION -->
+      <section class="view" id="view-docs">
+        <div class="row-between mb-12">
+          <div class="row gap-8">
+            <button class="btn btn-secondary active-tab" id="doc-tab-readme" onclick="showProjectDoc('readme')">📄 README.md</button>
+            <button class="btn btn-secondary" id="doc-tab-tech" onclick="showProjectDoc('tech')">📘 Technical Documentation</button>
+            <button class="btn btn-secondary" id="doc-mode-toggle" onclick="toggleDocRenderMode()">📝 Show Raw</button>
+          </div>
+          <div class="row gap-8">
+            <button class="btn btn-secondary btn-sm" onclick="downloadComparisonPdf()">📄 Paper Comparison PDF</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyProjectDoc()">Copy</button>
+            <button class="btn btn-primary btn-sm" onclick="downloadActiveZip()">⬇ Download Full Project + Docs</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="project-doc-rendered" class="doc-rendered">Build a project — Documentation Agent automatically generates README.md and docs/DOCUMENTATION.md.</div>
+          <pre id="project-doc-viewer" class="doc-viewer" style="display:none;"></pre>
+        </div>
+      </section>
+
+      <!-- VIEW 6: INTERACTIVE TRACEABILITY & SECURITY LINKS -->
+      <section class="view" id="view-traceability">
+        <div class="kpi-row mb-12">
+          <div class="stat-pill"><span class="muted">Requirement Coverage:</span> <strong id="atg-req">—</strong></div>
+          <div class="stat-pill"><span class="muted">Test Coverage:</span> <strong id="atg-test">—</strong></div>
+          <div class="stat-pill"><span class="muted">Missing REQs:</span> <strong id="atg-orphan">—</strong></div>
+          <div class="stat-pill"><span class="muted">Security Findings:</span> <strong id="sec-count">0</strong></div>
+          <div class="stat-pill"><span class="muted">Loops Prevented:</span> <strong id="mast-loops">0</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb-8">
+            <h3>Interactive Traceability Flowchart — <span class="small" style="color:var(--accent);">Click ANY node (REQ / ARCH / FILE / TEST / SEC) to inspect connections &amp; apply fixes</span></h3>
+          </div>
+          <div class="dag-container">
+            <svg id="atg-svg" viewBox="0 0 1060 360" width="100%" height="340"></svg>
+          </div>
+          <div id="atg-inspector" class="inspector-box mt-12" style="display:none;">
+            <div class="row-between mb-8">
+              <strong id="atg-insp-title">Node Inspector</strong>
+              <button class="btn btn-secondary btn-sm" onclick="closeAtgInspector()">Close</button>
+            </div>
+            <div id="atg-insp-body" class="small"></div>
+            <div class="row gap-8 mt-12" style="align-items:stretch;">
+              <input id="atg-edit-input" type="text" style="flex:1;" placeholder="Write a change for this requirement/file/issue..." />
+              <button class="btn btn-primary btn-sm" onclick="applyAtgNodeEdit()">Apply Changes</button>
+            </div>
+            <div id="atg-edit-status" class="small mt-4"></div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3>Security &amp; Quality Issues Caught</h3>
+            <div id="security-findings-wrap" class="table-wrap"><div class="muted small">No issues found.</div></div>
+          </div>
+          <div class="card">
+            <h3>Safety Shield &amp; Reliability Log</h3>
+            <div id="shield-summary" class="small muted mb-8">No scan data yet.</div>
+            <div id="shield-threats"></div>
+            <div id="mast-alerts" class="mt-8"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: MULTI-PROVIDER AI SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="grid-2">
+          <div class="card">
+            <h3>AI Provider &amp; API Key (OpenAI / Gemini / Claude / Custom)</h3>
+            <div class="callout">
+              Saved locally in: <code id="env-path-display">C:\Users\ayush\Downloads\veritrace-mas\.env</code>
+            </div>
+
+            <div id="providers-badge-row" class="tool-chips mt-8"></div>
+
+            <label>Active AI Provider</label>
+            <select id="set-provider" onchange="onProviderChange()">
+              <option value="openai">OpenAI (GPT-4o / GPT-4.1 / GPT-5)</option>
+              <option value="gemini">Google Gemini (Gemini 2.5 Pro / Flash)</option>
+              <option value="claude">Anthropic Claude (Claude Sonnet 4 / Haiku)</option>
+              <option value="custom">Custom OpenAI-Compatible (DeepSeek / Groq / Ollama)</option>
+            </select>
+
+            <label id="set-key-label">OPENAI_API_KEY</label>
+            <input id="set-api-key" type="password" placeholder="Paste API key for selected provider..." />
+            <div class="small muted mt-4" id="set-key-hint">Not set yet.</div>
+
+            <div id="set-base-url-wrap">
+              <label id="set-base-url-label">Base URL (optional — leave blank for official endpoint)</label>
+              <input id="set-base-url" type="text" placeholder="https://api.openai.com/v1 or https://api.deepseek.com/v1" />
+            </div>
+
+            <div class="row gap-8 mt-16">
+              <button class="btn btn-primary" onclick="saveSettings()">Save Provider &amp; Key</button>
+              <button class="btn btn-secondary" onclick="testOpenAI()">Test Connection</button>
+            </div>
+            <div id="settings-msg" class="small mt-8"></div>
+          </div>
+
+          <div class="card">
+            <h3>Model Routing &amp; Quality Profile</h3>
+            <label>Quality Profile</label>
+            <select id="set-quality-profile" onchange="onQualityProfileChange()">
+              <option value="balanced" selected>Balanced Pro — Strong Model for Code/Arch/Debug + Fast for QA (Recommended)</option>
+              <option value="high_quality">High Quality Pro — Strong Frontier Model Across All Stages</option>
+              <option value="economy">Economy Mode — Fast Model (~90% cheaper, escalates after 2 failures)</option>
+            </select>
+            <label>Fast Model (Requirements, QA, Light Tasks)</label>
+            <select id="set-fast-model"></select>
+            <label>Balanced Model (Mid-Complexity)</label>
+            <select id="set-balanced-model"></select>
+            <label>Strong Model (Architecture, Full-Stack Code &amp; Repair)</label>
+            <select id="set-strong-model"></select>
+
+            <div class="grid-2 gap-12">
+              <div>
+                <label>Default Spend Limit (USD)</label>
+                <input id="set-budget" type="number" step="0.10" min="0.05" value="1.50" />
+              </div>
+              <div>
+                <label>Human Review Sensitivity</label>
+                <input id="set-hitl-thresh" type="number" step="0.05" min="0.1" max="0.95" value="0.62" />
+              </div>
+            </div>
+            <label class="toggle-box mt-12">
+              <input type="checkbox" id="set-low-cost" onchange="document.getElementById('set-quality-profile').value = this.checked ? 'economy' : 'balanced';" />
+              <span><strong>Force Economy Low-Cost Routing</strong> — Keeps code generation on fast tier until 2+ repair failures</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="row-between mb-8">
+            <h3>🩺 Production System Health &amp; Runtime Diagnostics</h3>
+            <div class="row gap-8">
+              <button class="btn btn-secondary btn-sm" onclick="downloadComparisonPdf()">📄 Download Research vs Platform PDF</button>
+              <button class="btn btn-secondary btn-sm" onclick="loadSystemHealth()">↻ Refresh Health</button>
+            </div>
+          </div>
+          <div id="system-health-grid" class="kpi-row small muted">Checking runtime environment…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Human Review Modal -->
+  <div id="hitl-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <h3>⚠ Human Review Required</h3>
+      <p id="hitl-modal-desc" class="small muted"></p>
+      <div id="hitl-modal-details" class="terminal-output mt-8"></div>
+      <label class="mt-12">Your Instructions for the Agent Team (optional)</label>
+      <textarea id="hitl-feedback" rows="3" placeholder="e.g., Fix the weak hash using PBKDF2-SHA256 and add edge-case tests."></textarea>
+      <div class="row gap-8 mt-16">
+        <button class="btn btn-primary" onclick="submitHitl('approve')">Approve &amp; Continue</button>
+        <button class="btn btn-secondary" onclick="submitHitl('revise')">Continue with Instructions</button>
+        <button class="btn btn-danger" onclick="submitHitl('abort')">Stop Run</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=11"></script>
+</body>
+</html>
